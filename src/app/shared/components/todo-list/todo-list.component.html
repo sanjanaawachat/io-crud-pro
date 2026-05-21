@@ -1,0 +1,31 @@
+<div *ngIf="gettodolist.length > 0; else notodo">
+    <div class="card">
+        <div class="card-body">
+            <ul class="list-group">
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    *ngFor="let todo of gettodolist">
+
+                    <strong>{{todo.todoItem}}</strong>
+
+                    <div>
+                        <button class="mr-3" (click)="onedittodo(todo)" mat-mini-fab color="primary">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+
+                        <button (click)="onremovetodo(todo.todoId)" mat-mini-fab color="warn">
+
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </div>
+
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<ng-template #notodo>
+    <p class="alert alert-info text-center">
+        NO TODOS ADDED YET !!!!!!
+    </p>
+</ng-template>

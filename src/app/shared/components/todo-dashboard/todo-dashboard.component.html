@@ -1,0 +1,20 @@
+<div class="container mt-5">
+    <h1 style="background-color: hotpink; text-align: center;padding: 15px;color: rgb(221, 226, 228);font-weight: bold;">TODO FORM </h1>
+    <div class="row">
+
+    <div class="col-md-6">
+        <app-todo-form 
+        [editObj]="edittodoobj"
+        (emitupdatetodo)="onupdatetodo($event)" 
+        [editobjpatch]="edittodoobj"
+        (emitnewtodo)="onaddtodo($event)"
+        ></app-todo-form>
+    </div>
+    <div class="col-md-6">
+        <app-todo-list 
+        (emitedittodo)="onedittodo($event)"
+        (emitremovetodo)="getremoveId($event)"
+         [gettodolist]="todoArr">
+        </app-todo-list>
+    </div>
+</div></div>
