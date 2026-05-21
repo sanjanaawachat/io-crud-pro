@@ -10,7 +10,7 @@ import { SnackbarService } from '../../services/snackbar.service';
 export class TodoDashboardComponent implements OnInit {
   edittodoobj!: Itodo;
 
-  todoArr= [
+  todoArr = [
     {
       todoId: '1',
       todoItem: 'html',
@@ -37,7 +37,7 @@ export class TodoDashboardComponent implements OnInit {
       isCompleted: true
     }
   ]
-  constructor(private _snackbarService:SnackbarService) { }
+  constructor(private _snackbarService: SnackbarService) { }
 
   ngOnInit(): void {
 
@@ -45,9 +45,9 @@ export class TodoDashboardComponent implements OnInit {
   onaddtodo(todo: Itodo) {
     this.todoArr.unshift(todo);
     this._snackbarService.openSnackBar(
-  'Todo ADD Successfully',
-  'Close'
-);
+      'Todo ADD Successfully',
+      'Close'
+    );
 
   }
   onedittodo(todo: any) {
@@ -56,25 +56,26 @@ export class TodoDashboardComponent implements OnInit {
 
   onupdatetodo(updatedObj: Itodo) {
 
-  let getIndex = this.todoArr.findIndex(
-    todo => todo.todoId === updatedObj.todoId
-  );
+    let getIndex = this.todoArr.findIndex(
+      todo => todo.todoId === updatedObj.todoId
+    );
 
-  this.todoArr[getIndex] = updatedObj;
-  this._snackbarService.openSnackBar(
-  'Todo UPDATED Successfully',
-  'Close'
-);
-}
+    this.todoArr[getIndex] = updatedObj;
 
+    this._snackbarService.openSnackBar(
+      'Todo UPDATED Successfully',
+      'Close'
+    );
+  
+  }
 
   getremoveId(id: string) {
     let getIndex = this.todoArr.findIndex(t => t.todoId === id);
     console.log(getIndex);
     this.todoArr.splice(getIndex, 1);
-      this._snackbarService.openSnackBar(
-  'Todo REMOVE Successfully',
-  'Close'
-);
+    this._snackbarService.openSnackBar(
+      'Todo REMOVE Successfully',
+      'Close'
+    );
   }
 }

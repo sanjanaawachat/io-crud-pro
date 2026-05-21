@@ -18,7 +18,7 @@
 
     <div class="card-footer">
         <button (click)="onaddtodo()" *ngIf="!IsinEDITMODE" mat-raised-button color="primary" class="form-control">ADD TODO</button><br>
-         <button (click)="onupdatetodo()" *ngIf="IsinEDITMODE" class="btn btn-block btn-outline-warning">UPDATE TODO
+         <button *ngIf="IsinEDITMODE"  (click)="onupdatetodo()" class="btn btn-block btn-outline-warning">UPDATE TODO
       </button>
     </div>
 </div></div>

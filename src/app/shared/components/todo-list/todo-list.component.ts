@@ -21,12 +21,7 @@ export class TodoListComponent implements OnInit {
   }
 
   onremovetodo(id: string) {
-
-    // this.emitremovetodo.emit(id);
     console.log(id);
-
-
-
     let getpassword = prompt("password")
     if (getpassword === "12345") {
       this.emitremovetodo.emit(id);

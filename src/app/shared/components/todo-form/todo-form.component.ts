@@ -7,7 +7,7 @@ import { Itodo } from '../../models/Itodo';
   styleUrls: ['./todo-form.component.scss']
 })
 export class TodoFormComponent implements OnChanges {
-  
+
   @Input() editObj!: Itodo;
   @ViewChild('todoItem') todoItem !: ElementRef;
   @ViewChild('ISCOMPLETED') ISCOMPLETED !: ElementRef;
@@ -38,8 +38,8 @@ export class TodoFormComponent implements OnChanges {
     }
     console.log(addObj);
     this.emitnewtodo.emit(addObj);
-    this.todoItem.nativeElement.value='';
-    this.ISCOMPLETED.nativeElement.value='';
+    this.todoItem.nativeElement.value = '';
+    this.ISCOMPLETED.nativeElement.value = '';
   }
   onupdatetodo() {
 
@@ -53,8 +53,9 @@ export class TodoFormComponent implements OnChanges {
     };
 
     this.emitupdatetodo.emit(updatedObj);
-        this.todoItem.nativeElement.value='';
-    this.ISCOMPLETED.nativeElement.value='';
+    this.todoItem.nativeElement.value = '';
+    this.ISCOMPLETED.nativeElement.value = '';
+    this.IsinEDITMODE = false;
   }
 
 }
